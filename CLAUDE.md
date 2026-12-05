@@ -30,6 +30,13 @@ chapters can be added by extending `CHAPTERS`.
   been spoken to the END (`gc.pleaDone`) does the item appear in the world
   (hidden and unpickable before), and Yuna brings it back. Same for the
   owl's fireflies. The friend's thought bubble also appears only after the plea.
+  Maps are sized so that walking straight from the friend to the item takes
+  LONGER than the plea clip (+ margin) — a child never arrives at an empty
+  spot; keep pleas ≈ 5–9 s and check `friend→item tiles ≥ (plea+1.5)·4.4−2.7`
+  (walk speed 4.4 tiles/s, plea starts 2.7 tiles before the friend).
+  Nothing may talk over a plea: side remarks (rescue cloud, wings, air,
+  tutorial hints) go through `showAside`, which stays silent while a friend
+  is still asking.
 - **Pictures carry the gameplay, text is narration on top.** Thought bubbles
   show what a friend needs. Russian subtitles + voice-over tell the story; a
   child who cannot read must still be able to play.

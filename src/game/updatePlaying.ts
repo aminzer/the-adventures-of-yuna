@@ -19,6 +19,7 @@ import { updatePiles } from './updatePiles';
 import { updateChase } from './updateChase';
 import { updateIntro } from './updateIntro';
 import { beginGiving } from './beginGiving';
+import { showAside } from './showAside';
 import { showCaption } from './showCaption';
 import { dist, playerCX, playerCY } from './utils';
 
@@ -71,7 +72,7 @@ export function updatePlaying(gc: GameCtx, dt: number): void {
     player.flyCharge = Math.max(0, player.flyCharge - dt / C.FLY_STAMINA);
     if (player.flyCharge === 0 && !gc.wingsTiredShown) {
       gc.wingsTiredShown = true;
-      showCaption(gc, TEXTS.wingsTired, 2.8);
+      showAside(gc, TEXTS.wingsTired, 2.8);
       audio.play('hint');
     }
   } else {
@@ -102,7 +103,7 @@ export function updatePlaying(gc: GameCtx, dt: number): void {
       player.flyCharge = Math.min(1, player.flyCharge + dt / C.FLY_RECHARGE);
       if (was < 1 && player.flyCharge >= 1) {
         audio.play('shimmer');
-        showCaption(gc, TEXTS.wingsReady, 2);
+        showAside(gc, TEXTS.wingsReady, 2);
         gc.wingsTiredShown = false;
         for (let i = 0; i < 8; i++) {
           gc.particles.push({
@@ -130,13 +131,13 @@ export function updatePlaying(gc: GameCtx, dt: number): void {
       player.air = Math.max(0, player.air - dt / C.AIR_TIME);
       if (player.air < 0.3 && !gc.airWarned) {
         gc.airWarned = true;
-        showCaption(gc, TEXTS.airLow, 2.4);
+        showAside(gc, TEXTS.airLow, 2.4);
         audio.play('hint');
       }
       if (player.air === 0 && !player.bubbleLift) {
         player.bubbleLift = { t: 0 };
         audio.play('cloud');
-        showCaption(gc, TEXTS.bubbleLift, 2.6);
+        showAside(gc, TEXTS.bubbleLift, 2.6);
       }
     } else {
       if (gc.prevHeadUnder && player.air < 0.7) audio.play('breath');

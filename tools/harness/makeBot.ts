@@ -131,6 +131,13 @@ export function makeBot(debug: GameDebug, listeners: Record<string, Listener[]>)
         }
         setKey('ArrowRight', tx > cx + 10);
         setKey('ArrowLeft', tx < cx - 10);
+        // landed with the key still held (e.g. the wings were grabbed at the
+        // end of a hop)? Taking off needs a fresh press — lift the finger
+        // first, like a child does when nothing happens
+        if (player.onGround && wantRise && down.Space) {
+          setKey('Space', false);
+          return;
+        }
         setKey('Space', wantRise);
         return;
       }

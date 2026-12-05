@@ -1,7 +1,7 @@
 import { audio } from '../audio';
 import { TEXTS } from '../texts';
 import type { GameCtx } from './context';
-import { showCaption } from './showCaption';
+import { showAside } from './showAside';
 
 export function startRescue(gc: GameCtx): void {
   const player = gc.player;
@@ -10,5 +10,5 @@ export function startRescue(gc: GameCtx): void {
   player.vx = 0;
   player.vy = 0;
   audio.play('cloud');
-  showCaption(gc, TEXTS.rescue, 2.2);
+  showAside(gc, TEXTS.rescue, 2.2);
 }
