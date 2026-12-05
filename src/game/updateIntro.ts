@@ -22,8 +22,11 @@ export function updateIntro(gc: GameCtx, dt: number): void {
       gc.introT = 0;
       showAside(gc, TEXTS.introGo, 6.5);
     }
-  } else if (gc.introStep === 2 && gc.introT > 14 && !player.carrying) {
-    // wandering for a while without the flower — a gentle reminder
+  } else if (gc.introStep === 2 && gc.introT > 14 && !player.carrying && gc.items.some((it) => it.state === 'world')) {
+    // wandering for a while without the flower — a gentle reminder. Only
+    // while the flower is still waiting to be picked: the moment it is handed
+    // to mama Yuna's hands are empty again, and the reminder used to start
+    // right then, only to be cut off by mama's happy line.
     gc.introT = 0;
     showAside(gc, TEXTS.introGo, 6);
   }
